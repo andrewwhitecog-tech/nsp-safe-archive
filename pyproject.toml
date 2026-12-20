@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsp-safe-archive"
+version = "1.0.0"
+description = "SHA-256 verified, symlink-safe, zero-overwrite lossless folder & photo archiver with a bundled standalone undo_restore.py inside every archive (MIT, stdlib-only)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Andrew White Jr. / NorthStar Prime" }]
+keywords = ["archive", "backup", "sha256", "bitrot", "verification", "restore", "offline", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: System :: Archiving :: Backup",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/andrewwhitecog-tech/nsp-safe-archive"
+Repository = "https://github.com/andrewwhitecog-tech/nsp-safe-archive"
+Issues = "https://github.com/andrewwhitecog-tech/nsp-safe-archive/issues"
+
+[project.scripts]
+safe-archive = "nsp_safe_archive.cli:main"
+nsp-safe-archive = "nsp_safe_archive.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["nsp_safe_archive*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
